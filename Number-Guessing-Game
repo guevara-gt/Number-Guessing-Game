@@ -1,0 +1,27 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int guess;
+int number_tryies = 0;
+int main(){ 
+   cout << "-------------------------------------------------";
+    cout << " TRY TO GUESS THE NUMBER ";
+    cout << "------------------------------------------------" << endl;
+  srand(time(0));
+int x = rand() % 100 + 1;
+cout << "Enter your guessed number ";
+  cin >> guess;
+
+while (guess != x){
+  if ( guess > x)
+    cout << "Lower,Try again ----->" << "Number of tryies = " << ++number_tryies <<endl;
+  else if ( guess < x)
+    cout << "Higher,Try agian ------> " << " Number of tryies = " << ++number_tryies << endl;
+  cin >> guess;
+  
+}
+ cout << "Correct👌" << " Total attempts are " << number_tryies; //when getting the correct number we dont count its attempt so you dont say that its wrong IT IS INTENTIONAL
+return 0;
+}
